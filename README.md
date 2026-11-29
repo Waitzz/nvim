@@ -46,14 +46,14 @@ Lazy.nvim will automatically install all plugins.
 
 ```
 ~/.config/nvim/
-├── init.lua           # Main entry file
+├── init.lua           # Entry point: options → plugin → keymaps → lsp
+├── lsp/               # Per-server LSP configs (auto-discovered by vim.lsp)
 ├── lua/
-│   ├── options.lua     # Basic options settings
-│   ├── keymaps.lua     # Global keybindings
-│   ├── colorscheme.lua # Theme configuration
-│   ├── lsp.lua         # LSP configuration
-│   ├── plugins.lua     # Plugin list
-│   └── configs/        # Individual plugin configurations
+│   ├── plugin.lua     # lazy.nvim bootstrap and setup ({ import = "plugins" })
+│   ├── option.lua     # Basic options settings
+│   ├── keymap.lua     # Global keybindings
+│   ├── lsp.lua        # LSP configuration
+│   └── plugins/       # Plugin specs (one plugin per file, auto-imported)
 └── README.md           # Project documentation
 ```
 
@@ -61,25 +61,23 @@ Lazy.nvim will automatically install all plugins.
 
 ### Change Theme
 
-Modify the theme name in `lua/colorscheme.lua`:
+Modify the theme in `lua/plugins/catppuccin.lua` (the `vim.cmd.colorscheme()` call in `config`):
 
 ```lua
-local colorscheme = "catppuccin-mocha"  -- Change to your preferred theme
+vim.cmd.colorscheme("catppuccin-mocha")  -- Change to your preferred flavour
 ```
 
 ### Add Plugins
 
-Add new plugins in `lua/plugins.lua`:
+Add a new file in `lua/plugins/` (one plugin per file, e.g. `lua/plugins/my-plugin.lua`):
 
 ```lua
 {
     "author/plugin-name",
-    config = function()
-        require("configs/plugin-config")
-    end,
-},
+    opts = {}, -- configuration table, lazy.nvim calls setup(opts) automatically
+}
 ```
 
 ### Custom Options
 
-Modify basic options and settings in `lua/options.lua`.
+Modify basic options and settings in `lua/option.lua`.

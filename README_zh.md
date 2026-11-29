@@ -46,14 +46,14 @@ Lazy.nvim 会自动安装所有插件。
 
 ```
 ~/.config/nvim/
-├── init.lua           # 主入口文件
+├── init.lua           # 入口: options → plugin → keymaps → lsp
+├── lsp/               # 各 LSP server 配置（vim.lsp 自动发现）
 ├── lua/
-│   ├── options.lua     # 基础选项设置
-│   ├── keymaps.lua     # 全局快捷键
-│   ├── colorscheme.lua # 主题配置
-│   ├── lsp.lua         # LSP 配置
-│   ├── plugins.lua     # 插件列表
-│   └── configs/        # 各插件配置文件
+│   ├── plugin.lua     # lazy.nvim 引导与 setup（{ import = "plugins" }）
+│   ├── option.lua     # 基础选项设置
+│   ├── keymap.lua     # 全局快捷键
+│   ├── lsp.lua        # LSP 配置
+│   └── plugins/       # 插件 spec（一插件一文件，自动导入）
 └── README.md           # 项目文档
 ```
 
@@ -61,25 +61,23 @@ Lazy.nvim 会自动安装所有插件。
 
 ### 修改主题
 
-在 `lua/colorscheme.lua` 中修改主题名称：
+在 `lua/plugins/catppuccin.lua` 中修改（`config` 里的 `vim.cmd.colorscheme()` 调用）：
 
 ```lua
-local colorscheme = "catppuccin-mocha"  -- 更改为你喜欢的主题
+vim.cmd.colorscheme("catppuccin-mocha")  -- 更改为你喜欢的主题
 ```
 
 ### 添加插件
 
-在 `lua/plugins.lua` 中添加新插件：
+在 `lua/plugins/` 下新建文件（一插件一文件，如 `lua/plugins/my-plugin.lua`）：
 
 ```lua
 {
     "作者/插件名",
-    config = function()
-        require("configs/插件配置")
-    end,
-},
+    opts = {}, -- 配置表，lazy.nvim 会自动调用 setup(opts)
+}
 ```
 
 ### 自定义选项
 
-在 `lua/options.lua` 中修改基础选项和设置。
+在 `lua/option.lua` 中修改基础选项和设置。

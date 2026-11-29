@@ -81,16 +81,20 @@ local function zr_mapping()
     vim.cmd("normal! zr")
 end
 
-function FoldText()
+local function foldtext()
     local line = vim.fn.getline(vim.v.foldstart)
     return line .. " 󰁂 " .. (vim.v.foldend - vim.v.foldstart + 1)
 end
 
 vim.opt.foldmethod = "expr"
 vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
-vim.opt.foldtext = "v:lua.FoldText()"
+vim.opt.foldtext = "v:lua.require'option'.foldtext()"
 vim.opt.fillchars = { fold = " ", diff = " " }
 vim.opt.foldlevelstart = 99
 
 vim.keymap.set("n", "zm", zm_mapping, { noremap = true, silent = true })
 vim.keymap.set("n", "zr", zr_mapping, { noremap = true, silent = true })
+
+return {
+    foldtext = foldtext,
+}
