@@ -90,6 +90,56 @@ return {
             end,
             desc = "Debug UI (toggle)",
         },
+        {
+            "<leader>de",
+            function()
+                require("dapui").eval(nil, { enter = true })
+            end,
+            mode = { "n", "v" },
+            desc = "Debug Eval",
+        },
+        {
+            "<leader>dj",
+            function()
+                require("dap").down()
+            end,
+            desc = "Debug Frame Down",
+        },
+        {
+            "<leader>dk",
+            function()
+                require("dap").up()
+            end,
+            desc = "Debug Frame Up",
+        },
+        {
+            "<leader>dB",
+            function()
+                require("dap").set_breakpoint(vim.fn.input("Breakpoint condition: "))
+            end,
+            desc = "Debug Breakpoint Condition",
+        },
+        {
+            "<leader>dC",
+            function()
+                require("dap").run_to_cursor()
+            end,
+            desc = "Debug Run to Cursor",
+        },
+        {
+            "<leader>dl",
+            function()
+                require("dap").run_last()
+            end,
+            desc = "Debug Run Last",
+        },
+        {
+            "<leader>dP",
+            function()
+                require("dap").pause()
+            end,
+            desc = "Debug Pause",
+        },
     },
     config = function()
         local dap = require("dap")
