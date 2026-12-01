@@ -230,5 +230,25 @@ return {
                 cwd = "${workspaceFolder}",
             },
         }
+
+        -- dap-ui: auto-restore layout on external window resize (WinResized)
+        local layouts = require("dapui.windows").layouts
+        vim.api.nvim_create_autocmd("WinResized", {
+            group = vim.api.nvim_create_augroup("dapui_auto_resize", { clear = true }),
+            callback = function()
+                local dapui_win_ids = {}
+                for _, layout in ipairs(layouts) do
+                    vim.list_extend(dapui_win_ids, layout.opened_wins or {})
+                end
+                for _, changed_win_id in ipairs(vim.v.event.windows or {}) do
+                    if vim.tbl_contains(dapui_win_ids, changed_win_id) then
+                        for _, layout in ipairs(layouts) do
+                            pcall(layout.resize, layout, {})
+                        end
+                        return
+                    end
+                end
+            end,
+        })
     end,
 }
