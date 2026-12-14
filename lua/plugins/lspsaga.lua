@@ -41,6 +41,7 @@ return {
         { "<leader>ca", "<cmd>Lspsaga code_action<cr>", desc = "Code Action" },
         { "<leader>cr", "<cmd>Lspsaga rename ++project<cr>", desc = "Code Rename (project)" },
         { "gai", "<cmd>Lspsaga incoming_calls<cr>", desc = "Go At Incoming Calls" },
+        { "gao", "<cmd>Lspsaga outgoing_calls<cr>", desc = "Go At Outgoing Calls" },
         { "[e", "<cmd>Lspsaga diagnostic_jump_prev<cr>", desc = "Prev Diagnostic" },
         { "]e", "<cmd>Lspsaga diagnostic_jump_next<cr>", desc = "Next Diagnostic" },
     },
